@@ -8,6 +8,7 @@ import { useCart } from '@/lib/cart-context'
 import { useCustomer } from '@/lib/customer-context'
 import { defaultSettings } from '@/lib/data'
 import { Button } from '@/components/ui/button'
+import { LoginModal } from '@/components/login-modal'
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -57,12 +58,12 @@ export function Header() {
               </Button>
             </Link>
             
-            <Link href="/login">
+            <LoginModal>
               <Button variant="ghost" size="icon">
                 <User className={`h-5 w-5 ${customer ? 'text-primary fill-primary/20' : ''}`} />
                 <span className="sr-only">Account</span>
               </Button>
-            </Link>
+            </LoginModal>
 
             <Link href="/cart" className="relative">
               <Button variant="ghost" size="icon">
@@ -113,6 +114,14 @@ export function Header() {
                     {link.label}
                   </Link>
                 ))}
+                <LoginModal>
+                  <button
+                    className="text-left text-foreground/80 hover:text-primary transition-colors font-medium text-lg"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {customer ? 'Account' : 'Login'}
+                  </button>
+                </LoginModal>
               </div>
             </motion.div>
           )}

@@ -7,6 +7,7 @@ import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { WhatsAppButton } from '@/components/whatsapp-button'
 import { Toaster } from '@/components/ui/toaster'
+import { SalePopup } from '@/components/sale-popup'
 import './globals.css'
 
 const playfair = Playfair_Display({ 
@@ -68,6 +69,7 @@ export default function RootLayout({
             <main className="min-h-screen">{children}</main>
             <Footer />
             <WhatsAppButton />
+            <SalePopup />
           </CartProvider>
         </CustomerProvider>
         <Toaster />
